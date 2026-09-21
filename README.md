@@ -14,6 +14,7 @@ A cinematic, scroll-driven 3D portfolio built with **React + Vite**, featuring a
 | **3D Scroll Engine** | HTML5 Canvas + WebP Image Sequence (scroll-driven frame rendering) |
 | **Animations** | GSAP (ScrollTrigger, Timelines) |
 | **Smooth Scrolling** | Lenis |
+| **Interactive Layer** | [Canvas UI](https://canvasui.dev/docs/components/liquid) — Liquid (WebGL fluid simulation) |
 | **Styling** | Vanilla CSS (CSS Variables, Flexbox/Grid, `clamp()` fluid scaling) |
 | **Typography** | Google Fonts (Inter, Space Mono, DM Serif Display) |
 | **Email Integration** | FormSubmit (AJAX endpoint, activated token) |
@@ -24,6 +25,7 @@ A cinematic, scroll-driven 3D portfolio built with **React + Vite**, featuring a
 ## ⚡ Key Features
 
 - **Cinematic 3D Scroll-Driven Hero** — 150+ WebP frames rendered on Canvas, synchronized to scroll position via GSAP ScrollTrigger for a smooth parallax storytelling experience.
+- **Liquid Hero Layer (Canvas UI)** — A pointer-driven WebGL fluid simulation layered over the hero. The hero canvas is fed in as the simulation's content texture, so the footage itself warps and ripples under the cursor rather than a tint floating on top. On touch devices the effect responds to finger drag and to scroll momentum.
 - **Interactive S-Logo Preloader** — Large standalone S strike-through logo mark with "Materializing the experience..." loading counter and `UNFOLDING ↗` launch button with GPU-accelerated curtain reveal transition.
 - **Curved SVG Page Transitions** — Signature curved SVG wipe animations between routes with smart color adaptation (white wipe on dark pages, dark wipe on light pages).
 - **5-Field Contact Form** — Numbered inquiry form (Name, Email, Organization, Services, Message) with FormSubmit AJAX integration for direct email delivery.
@@ -91,8 +93,8 @@ npm run build
 ## 📬 Contact
 
 - **Email**: kurapatisaitejas@gmail.com
-- **LinkedIn**: [Kurapati Saiteja](https://www.linkedin.com/in/kurapati-saiteja/)
-- **Instagram**: [@saiteja.kurapati](https://www.instagram.com/saiteja.kurapati/)
+- **LinkedIn**: [Kurapati Saiteja](https://www.linkedin.com/in/kurapati-sai-teja-06343724b/)
+- **Instagram**: [@k.s.t.2003](https://www.instagram.com/k.s.t.2003)
 
 ---
 

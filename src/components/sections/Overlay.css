@@ -2,8 +2,11 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
-  height: 100vh;
+  /* right/bottom rather than 100vw/100vh: vw includes the scrollbar, so a
+     fixed layer sized that way is wider than the visible viewport and any
+     centred content inside it drifts right. */
+  right: 0;
+  bottom: 0;
   z-index: 10;
   pointer-events: none;
   display: flex;
@@ -254,8 +257,14 @@
 }
 
 @media (max-width: 768px) {
+  /* Keeps the desktop editorial rhythm on phones: phase 1 and 2 left,
+     phase 3 right, phase 4 centre. Only the gutters shrink - the desktop
+     2rem insets would eat a 375px screen, so the boxes run edge to edge.
+
+     Vertical padding is symmetric (was 5rem top / 2rem bottom), which had
+     pushed content below centre despite justify-content: center. */
   .phase-container {
-    padding: 5rem 1.5rem 2rem 1.5rem;
+    padding: 4.5rem 1.5rem;
   }
   .hero-title {
     font-size: clamp(2.8rem, 11vw, 5rem);
@@ -263,15 +272,27 @@
   .statement-title {
     font-size: clamp(2rem, 7.5vw, 3.2rem);
   }
-  .statement-box.left-aligned,
-  .statement-box.right-aligned {
+  .statement-box.left-aligned {
     margin-left: 0;
-    margin-right: 0;
+    margin-right: auto;
     text-align: left;
     align-items: flex-start;
   }
+  .statement-box.right-aligned {
+    margin-left: auto;
+    margin-right: 0;
+    text-align: right;
+    align-items: flex-end;
+  }
+  /* Three columns at 375px left uneven 87/99/85px widths with the labels
+     wrapping raggedly. Equal flex basis evens them out; the row still spans
+     the box so it sits under the right-aligned title without crowding. */
   .stats-grid {
-    gap: 1.5rem;
+    gap: 1.1rem;
+    width: 100%;
+  }
+  .stat-item {
+    flex: 1 1 0;
   }
   .scroll-indicator {
     left: 1.5rem;
@@ -289,7 +310,10 @@
 
 @media (max-width: 480px) {
   .phase-container {
-    padding: 5rem 1.75rem 2rem 1.75rem;
+    padding: 4.5rem 1.25rem;
+  }
+  .stats-grid {
+    gap: 0.7rem;
   }
   .hero-title {
     font-size: clamp(2.4rem, 10vw, 3.8rem);

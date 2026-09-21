@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { portfolioContent } from '../../data/content';
 
-export const StickyCanvas = ({ frameProgress, onProgress, onLoadComplete }) => {
+export const StickyCanvas = ({ frameProgress, onProgress, onLoadComplete, onCanvasReady }) => {
   const canvasRef = useRef(null);
   const [images, setImages] = useState([]);
   const [loaded, setLoaded] = useState(false);
@@ -35,7 +35,14 @@ export const StickyCanvas = ({ frameProgress, onProgress, onLoadComplete }) => {
       imgArray.push(img);
     }
     setImages(imgArray);
-  }, [totalFrames, onProgress, onLoadComplete]);
+    // Deps are totalFrames ONLY: the callbacks are inline arrows recreated every
+    // render, so including them re-runs this preload on every scroll tick.
+  }, [totalFrames]);
+
+  // Hand the canvas element to the liquid layer, which textures it
+  useEffect(() => {
+    if (canvasRef.current && onCanvasReady) onCanvasReady(canvasRef.current);
+  }, [onCanvasReady]);
 
   // Draw current frame on canvas based on scroll progress
   useEffect(() => {
@@ -47,8 +54,10 @@ export const StickyCanvas = ({ frameProgress, onProgress, onLoadComplete }) => {
 
     // Handle high DPI crisp rendering
     const dpr = window.devicePixelRatio || 1;
-    const width = window.innerWidth;
-    const height = window.innerHeight;
+    // Measure the canvas itself. window.innerWidth includes the scrollbar, so
+    // sizing the buffer from it stretched the frame and shifted the cover-crop.
+    const width = canvas.clientWidth || window.innerWidth;
+    const height = canvas.clientHeight || window.innerHeight;
 
     if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
       canvas.width = width * dpr;
@@ -100,8 +109,8 @@ export const StickyCanvas = ({ frameProgress, onProgress, onLoadComplete }) => {
         position: 'fixed',
         top: 0,
         left: 0,
-        width: '100vw',
-        height: '100vh',
+        right: 0,
+        bottom: 0,
         zIndex: 1,
         opacity: canvasOpacity,
         transition: 'opacity 0.2s linear',

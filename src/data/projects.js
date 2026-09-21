@@ -1,32 +1,6 @@
 export const projectsData = [
   {
     id: "01",
-    title: "Swarala Thota",
-    badge: "LIVE",
-    year: "2025",
-    location: "Hyderabad, India",
-    services: "Full-Stack Development & Payments",
-    description:
-      "Full event booking platform for Paatashala music brand, Hyderabad. Firebase Auth, Cashfree payments, Cloudflare Workers/D1/R2 backend.",
-    tech: ["HTML", "CSS", "JS", "FIREBASE", "CASHFREE", "CLOUDFLARE"],
-    link: "https://www.swaralathota.com/",
-    preview: "/sequence/frame_040_delay-0.067s.webp",
-  },
-  {
-    id: "02",
-    title: "Cresco Prime",
-    badge: "LIVE",
-    year: "2025",
-    location: "Hyderabad, India",
-    services: "Frontend & Motion Design",
-    description:
-      "Prop trading platform with GSAP animations, Framer Motion, Lenis smooth scroll, Firebase Auth and Recharts dashboards.",
-    tech: ["REACT", "VITE", "GSAP", "FRAMER MOTION", "FIREBASE"],
-    link: "https://www.crescoprime.com/",
-    preview: "/sequence/frame_070_delay-0.067s.webp",
-  },
-  {
-    id: "03",
     title: "Matrix Missions",
     badge: "LIVE",
     year: "2026",
@@ -39,7 +13,46 @@ export const projectsData = [
     preview: "/sequence/frame_100_delay-0.067s.webp",
   },
   {
+    id: "02",
+    title: "Swarala Thota",
+    badge: "LIVE",
+    year: "2025",
+    location: "Hyderabad, India",
+    services: "Full-Stack Development & Payments",
+    description:
+      "Full event booking platform for Paatashala music brand, Hyderabad. Firebase Auth, Cashfree payments, Cloudflare Workers/D1/R2 backend.",
+    tech: ["HTML", "CSS", "JS", "FIREBASE", "CASHFREE", "CLOUDFLARE"],
+    link: "https://www.swaralathota.com/",
+    preview: "/sequence/frame_040_delay-0.067s.webp",
+  },
+  {
+    id: "03",
+    title: "Cresco Prime",
+    badge: "LIVE",
+    year: "2025",
+    location: "Hyderabad, India",
+    services: "Frontend & Motion Design",
+    description:
+      "Prop trading platform with GSAP animations, Framer Motion, Lenis smooth scroll, Firebase Auth and Recharts dashboards.",
+    tech: ["REACT", "VITE", "GSAP", "FRAMER MOTION", "FIREBASE"],
+    link: "https://www.crescoprime.com/",
+    preview: "/sequence/frame_070_delay-0.067s.webp",
+  },
+  {
     id: "04",
+    title: "Convex Funding",
+    badge: "LIVE",
+    year: "2026",
+    location: "Frisco, Texas, USA",
+    services: "Frontend & Motion Design",
+    description:
+      "Proprietary trading firm platform backing traders with funded evaluation programs. Cinematic entry gate, GSAP motion, Lenis smooth scroll and OGL WebGL visuals.",
+    tech: ["REACT", "VITE", "GSAP", "LENIS", "OGL"],
+    link: "https://convexfunding.com/",
+    preview: "/sequence/frame_085_delay-0.067s.webp",
+  },
+  {
+    id: "05",
     title: "OroGlee Dental",
     badge: null,
     year: "2024",
@@ -52,7 +65,7 @@ export const projectsData = [
     preview: "/sequence/frame_015_delay-0.067s.webp",
   },
   {
-    id: "05",
+    id: "06",
     title: "Assignment Summarizer",
     badge: "WEB APP",
     year: "2024",

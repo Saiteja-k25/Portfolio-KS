@@ -1,16 +1,22 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import { Navbar } from './Navbar';
 import { StickyCanvas } from './canvas/StickyCanvas';
 import { Overlay } from './sections/Overlay';
 import { Preloader } from './Preloader';
 import { Footer } from './Footer';
+import { HeroLiquid } from './hero-liquid/HeroLiquid';
 
 export const ScrollyCanvas = () => {
   const containerRef = useRef(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [loadProgress, setLoadProgress] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [heroCanvas, setHeroCanvas] = useState(null);
+
+  // useCallback: a fresh arrow here would re-fire StickyCanvas's effect on
+  // every scroll tick, the same identity churn that caused the render storm
+  const handleCanvasReady = useCallback((el) => setHeroCanvas(el), []);
 
   // Initialize Lenis Smooth Scroll & calculate scroll progress
   useEffect(() => {
@@ -64,7 +70,11 @@ export const ScrollyCanvas = () => {
           frameProgress={scrollProgress}
           onProgress={(ratio) => setLoadProgress(ratio)}
           onLoadComplete={() => setIsLoaded(true)}
+          onCanvasReady={handleCanvasReady}
         />
+
+        {/* Canvas UI Liquid, fed the hero canvas so it warps the real footage */}
+        <HeroLiquid sourceCanvas={heroCanvas} />
         <Overlay scrollProgress={scrollProgress} />
       </div>
 

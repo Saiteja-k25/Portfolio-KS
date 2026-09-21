@@ -35,3 +35,9 @@ HERO-SEQUENCE-GUIDE.md
 SKILL.md
 PROJECT-DOCUMENTATION.md
 PERSONAL-CONTENT-REFERENCE.md
+
+# Local dev-server + agent config (never push)
+.claude/
+
+# Original build brief (local reference only)
+portfolio-used-forthis-project-prompt.md
