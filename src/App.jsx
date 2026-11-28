@@ -36,7 +36,7 @@ const PageSetup = () => {
         break;
       case '/':
       default:
-        document.title = 'Kurapati Saiteja — Freelance Creative Design & Developer';
+        document.title = 'Kurapati Saiteja - Freelance Creative Design & Developer';
         break;
     }
   }, [pathname]);
