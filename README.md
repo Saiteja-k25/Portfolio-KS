@@ -1,8 +1,8 @@
-# Kurapati Saiteja | Portfolio 3D
+# Kurapati Saiteja (KST) | Portfolio
 
-🌐 **Live Demo**: [https://portfolio-ks-beta.vercel.app/](https://portfolio-ks-beta.vercel.app/)
+🌐 **Live**: [https://portfolio-ks-beta.vercel.app/](https://portfolio-ks-beta.vercel.app/)
 
-A cinematic, scroll-driven 3D portfolio built with **React + Vite**, featuring a WebP image sequence hero rendered on HTML Canvas, GSAP-powered scroll-linked animations, smooth Lenis scrolling, and a premium editorial UI language. Designed and developed as a freelance creative portfolio showcasing full-stack engineering, UI/UX design, and motion capabilities.
+A motion-led portfolio built with **React + Vite** and **GSAP**. It opens with a colour-shutter intro and a 3D S-logo fly-through, lands on a hero where the cursor deals a trail of photos and logo letters over a WebGL fluid, then moves through light editorial sections that stack over each other as you scroll. Designed and developed as a freelance creative developer and designer portfolio.
 
 ---
 
@@ -10,30 +10,54 @@ A cinematic, scroll-driven 3D portfolio built with **React + Vite**, featuring a
 
 | Layer | Technology |
 |---|---|
-| **Framework** | React 18 + Vite |
-| **3D Scroll Engine** | HTML5 Canvas + WebP Image Sequence (scroll-driven frame rendering) |
-| **Animations** | GSAP (ScrollTrigger, Timelines) |
-| **Smooth Scrolling** | Lenis |
-| **Interactive Layer** | [Canvas UI](https://canvasui.dev/docs/components/liquid) — Liquid (WebGL fluid simulation) |
-| **Styling** | Vanilla CSS (CSS Variables, Flexbox/Grid, `clamp()` fluid scaling) |
+| **Framework** | React 19 + Vite, React Router |
+| **Animation** | GSAP (timelines, ScrollTrigger, SplitText) |
+| **Smooth scrolling** | Lenis |
+| **Fluid layer** | [Canvas UI](https://canvasui.dev/docs/components/liquid) Liquid (WebGL2 fluid simulation) |
+| **Logo letters** | SVG paths traced from the wordmark and S mark (OpenCV), so they stay sharp at any size |
+| **Styling** | Vanilla CSS (custom properties, Flexbox/Grid, `clamp()`, sticky stacking) |
 | **Typography** | Google Fonts (Inter, Space Mono, DM Serif Display) |
-| **Email Integration** | FormSubmit (AJAX endpoint, activated token) |
-| **Deployment** | Vercel (auto-deploy from GitHub `main` branch) |
+| **Email** | FormSubmit (AJAX) |
+| **Deployment** | Vercel (auto-deploys from GitHub `main`) |
 
 ---
 
-## ⚡ Key Features
+## ⚡ Home Page
 
-- **Cinematic 3D Scroll-Driven Hero** — 150+ WebP frames rendered on Canvas, synchronized to scroll position via GSAP ScrollTrigger for a smooth parallax storytelling experience.
-- **Liquid Hero Layer (Canvas UI)** — A pointer-driven WebGL fluid simulation layered over the hero. The hero canvas is fed in as the simulation's content texture, so the footage itself warps and ripples under the cursor rather than a tint floating on top. On touch devices the effect responds to finger drag and to scroll momentum.
-- **Interactive S-Logo Preloader** — Large standalone S strike-through logo mark with "Materializing the experience..." loading counter and `UNFOLDING ↗` launch button with GPU-accelerated curtain reveal transition.
-- **Curved SVG Page Transitions** — Signature curved SVG wipe animations between routes with smart color adaptation (white wipe on dark pages, dark wipe on light pages).
-- **5-Field Contact Form** — Numbered inquiry form (Name, Email, Organization, Services, Message) with FormSubmit AJAX integration for direct email delivery.
-- **Dynamic Browser Tab Titles** — Per-route `document.title` updates (Home, Work, About, Contact) with custom S-logo SVG favicon.
-- **Navbar Logo Swap** — Full wordmark logo on default, animated S strike-through mark on hover.
-- **Fully Responsive** — Pixel-perfect across Mobile (375px), Tablet (768px), and Desktop (1536px+) with dedicated media query breakpoints.
-- **Custom Cursor Integration** — Premium circular cursor with magnetic hover effects.
-- **Page Refresh Transition** — Signature page wipe animation triggers even on browser refresh for secondary routes.
+- **Intro** — Blue, red and green shutters wipe up, the S logo's slash slices in, the S turns once in 3D and flies out toward the viewer, then the stage lifts to the hero. Scrolling is held until it finishes.
+- **Wordmark hero** — The name is set in the logo's own letters (traced SVG paths, not a font), each letter rising in on load.
+- **Cursor trail** — Moving the mouse deals cards that alternate between portrait photos and the letters of KURAPATI SAITEJA; each card pops, drifts with the pointer's direction and sinks away. On phones a finger drag does the same.
+- **Blue fluid** — The Canvas UI Liquid simulation runs behind the name as a see-through blue trail under the pointer (and under scrolling on phones). It switches off once the sections cover the hero.
+- **Stacking sections** — The hero stays pinned and each light section slides up over the last, ending with the footer:
+  - **What I do** — the statement's words fill from grey to ink as it scrolls; hovering (or tapping) a highlighted word spills cards in the intro's colours.
+  - **Numbers** — the figures sit on tiles in the shutter colours.
+  - **Got a project in mind?** — set as the section's large type.
+- **Navbar** — The S mark at rest; it flips from white to dark over the light sections. The open menu locks page scrolling (Lenis included), and phones get icon-only social links.
+
+## 🔁 Classic Hero
+
+The previous home page (a scroll-driven WebP frame sequence on Canvas with the Liquid layer warping the footage) is kept intact. Switch back with one line in [`src/App.jsx`](src/App.jsx):
+
+```js
+const HERO = 'classic'; // 'trail' = current home page
+```
+
+The last deploy of the classic site is also kept on the `classic-hero` branch.
+
+## ✨ Across the Site
+
+- **Curved SVG page transitions** between routes, adapting their colour to the page.
+- **5-field contact form** (Name, Email, Organization, Services, Message) via FormSubmit.
+- **Per-page tab titles and canonical addresses**, with a custom S-mark favicon.
+- **Responsive** from 320px phones to wide desktops; tested in Chrome, Edge and WebKit (Safari's engine).
+- **Reduced motion** — with `prefers-reduced-motion`, the intro fades instead of flying and the trail, fluid and word fill stay still.
+
+## 🔎 SEO
+
+- `public/sitemap.xml` and `public/robots.txt`, submitted in Google Search Console.
+- Person and WebSite structured data (JSON-LD) in `index.html`, including the alternate name "KST" and profile links.
+- Open Graph / Twitter share tags with a 1200×630 `og-image.png`.
+- `vercel.json` rewrites every path to the app, so `/work`, `/about` and `/contact` load when opened directly.
 
 ---
 
@@ -41,33 +65,34 @@ A cinematic, scroll-driven 3D portfolio built with **React + Vite**, featuring a
 
 ```
 ├── public/
-│   ├── favicon.svg              # S-logo favicon (SVG)
-│   ├── logo-kurapati-saiteja.png # Full wordmark logo (navbar)
-│   ├── logo-s-mark.png          # S strike-through mark (preloader, footer)
-│   └── sequence/                # WebP image frames for hero scroll animation
-│       ├── frame_0001.webp
-│       ├── frame_0002.webp
-│       └── ... (150+ frames)
+│   ├── favicon.svg                 # S-logo favicon
+│   ├── og-image.png                # Share preview (1200×630)
+│   ├── robots.txt, sitemap.xml     # Search engine files
+│   ├── logo-kurapati-saiteja.png   # Wordmark (navbar on other pages)
+│   ├── logo-s-mark.png             # S mark (navbar, footer)
+│   └── sequence/                   # 136 portrait WebP frames (trail photos; classic hero)
 ├── src/
-│   ├── App.jsx                  # Router, PageSetup (dynamic titles), routes
-│   ├── index.css                # Global design tokens & CSS variables
+│   ├── App.jsx                     # Routes, HERO switch, per-page titles and canonical
+│   ├── index.css                   # Design tokens
 │   ├── components/
-│   │   ├── Navbar.jsx/css       # Fixed navbar with logo swap & fullscreen menu
-│   │   ├── Footer.jsx/css       # Footer with S-logo avatar & edition tag
-│   │   ├── Preloader.jsx/css    # Interactive S-logo preloader + UNFOLDING button
-│   │   ├── PageTransition.jsx/css # Curved SVG wipe page transitions
-│   │   ├── ScrollyCanvas.jsx    # Canvas scroll-driven WebP sequence renderer
-│   │   ├── sections/
-│   │   │   └── Overlay.jsx/css  # Hero text overlay (phases 1–5)
-│   │   └── pages/
-│   │       ├── AboutPage.jsx/css
-│   │       ├── WorkPage.jsx/css
-│   │       └── ContactPage.jsx/css
+│   │   ├── hero-trail/             # Current home page
+│   │   │   ├── HomeTrail.jsx       # Page: intro, hero, sections, footer, Lenis
+│   │   │   ├── IntroSequence.jsx   # Shutters + S-logo fly-through
+│   │   │   ├── HeroTrail.jsx       # Wordmark hero + cursor trail
+│   │   │   ├── HeroFluid.jsx       # Blue fluid layer (uses hero-liquid/Liquid)
+│   │   │   ├── HomeSections.jsx    # What I do, Numbers, Got a project, stacking
+│   │   │   ├── trailImages.js      # Trail photos and letter order
+│   │   │   └── wordmark.js, letterGlyphs.js, sMark.js  # Traced logo paths
+│   │   ├── hero-liquid/            # Canvas UI Liquid (WebGL fluid)
+│   │   ├── ScrollyCanvas.jsx       # Classic home page (frame-sequence hero)
+│   │   ├── sections/Overlay.jsx    # Classic hero text phases
+│   │   ├── Navbar.jsx, Footer.jsx, Preloader.jsx, PageTransition.jsx
+│   │   └── pages/                  # About, Work, Contact
 │   └── data/
-│       └── content.js           # Centralized portfolio content & links
-├── index.html                   # Entry HTML with favicon, meta, fonts
-├── vite.config.js               # Vite configuration
-└── package.json
+│       └── content.js              # Portfolio content and links
+├── index.html                      # Meta, share tags, structured data
+├── vercel.json                     # SPA rewrite
+└── vite.config.js
 ```
 
 ---
@@ -75,17 +100,10 @@ A cinematic, scroll-driven 3D portfolio built with **React + Vite**, featuring a
 ## 🛠️ Run Locally
 
 ```bash
-# Clone the repo
 git clone https://github.com/Saiteja-k25/Portfolio-KS.git
-
-# Install dependencies
 npm install
-
-# Start dev server
-npm run dev
-
-# Production build
-npm run build
+npm run dev      # dev server
+npm run build    # production build
 ```
 
 ---
@@ -100,6 +118,6 @@ npm run build
 
 <p align="center">
   <b>Designed & Developed by Kurapati Saiteja</b><br/>
-  <i>Freelance Creative Designer & Developer</i><br/>
+  <i>Freelance Creative Developer & Designer</i><br/>
   <code>2026 © Edition</code>
 </p>
