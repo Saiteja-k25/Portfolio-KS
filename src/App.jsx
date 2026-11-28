@@ -26,13 +26,13 @@ const PageSetup = () => {
     // Dynamic Snellenberg-style per-route browser tab titles
     switch (pathname) {
       case '/work':
-        document.title = 'Work — Kurapati Saiteja';
+        document.title = 'Work - Kurapati Saiteja';
         break;
       case '/about':
-        document.title = 'About — Kurapati Saiteja';
+        document.title = 'About - Kurapati Saiteja';
         break;
       case '/contact':
-        document.title = 'Contact — Kurapati Saiteja';
+        document.title = 'Contact - Kurapati Saiteja';
         break;
       case '/':
       default:
