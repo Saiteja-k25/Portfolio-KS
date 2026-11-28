@@ -22,7 +22,7 @@ A motion-led portfolio built with **React + Vite** and **GSAP**. It opens with a
 
 ---
 
-## ⚡ Home Page
+##  Home Page
 
 - **Intro** — Blue, red and green shutters wipe up, the S logo's slash slices in, the S turns once in 3D and flies out toward the viewer, then the stage lifts to the hero. Scrolling is held until it finishes.
 - **Wordmark hero** — The name is set in the logo's own letters (traced SVG paths, not a font), each letter rising in on load.
@@ -34,7 +34,7 @@ A motion-led portfolio built with **React + Vite** and **GSAP**. It opens with a
   - **Got a project in mind?** — set as the section's large type.
 - **Navbar** — The S mark at rest; it flips from white to dark over the light sections. The open menu locks page scrolling (Lenis included), and phones get icon-only social links.
 
-## 🔁 Classic Hero
+##  Classic Hero
 
 The previous home page (a scroll-driven WebP frame sequence on Canvas with the Liquid layer warping the footage) is kept intact. Switch back with one line in [`src/App.jsx`](src/App.jsx):
 
@@ -44,7 +44,7 @@ const HERO = 'classic'; // 'trail' = current home page
 
 The last deploy of the classic site is also kept on the `classic-hero` branch.
 
-## ✨ Across the Site
+##  Across the Site
 
 - **Curved SVG page transitions** between routes, adapting their colour to the page.
 - **5-field contact form** (Name, Email, Organization, Services, Message) via FormSubmit.
@@ -97,7 +97,7 @@ The last deploy of the classic site is also kept on the `classic-hero` branch.
 
 ---
 
-## 🛠️ Run Locally
+##  Run Locally
 
 ```bash
 git clone https://github.com/Saiteja-k25/Portfolio-KS.git
