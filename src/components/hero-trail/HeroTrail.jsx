@@ -4,6 +4,7 @@ import { portfolioContent } from '../../data/content';
 import { trailSequence } from './trailImages';
 import { letterGlyphs } from './letterGlyphs';
 import { wordmark } from './wordmark';
+import { HeroFluid } from './HeroFluid';
 import './HeroTrail.css';
 
 // Both words share one scale, sized so the wider one (KURAPATI) fits the screen
@@ -144,6 +145,8 @@ export const HeroTrail = ({ play }) => {
 
   return (
     <section ref={heroRef} className="ht-hero">
+      <HeroFluid />
+
       <div className="ht-center" style={{ '--ht-widest': WIDEST }}>
         {/* The name drawn in the navbar wordmark's own letters (traced, not a font) */}
         <h1 className="ht-title" aria-label={`${firstName} ${lastName}`}>

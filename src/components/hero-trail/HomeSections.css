@@ -13,9 +13,11 @@
   box-shadow: 0 -30px 60px rgba(0, 0, 0, 0.45);
 }
 
-/* The navbar's logo and menu button are white; over light grounds they flip to dark.
+/* The navbar's logo and menu button are white; over the light sections they flip to
+   dark. Only while a light section is under the navbar (HomeTrail sets the class), so
+   over the hero's blue fluid the white logo stays white instead of inverting to yellow.
    Scoped to this home page, so the classic site is unchanged. */
-.home-trail .navbar-header {
+.home-trail.is-over-light .navbar-header {
   mix-blend-mode: difference;
 }
 

@@ -54,8 +54,29 @@ export const HomeTrail = () => {
     if (revealed) lenisRef.current?.start();
   }, [revealed]);
 
+  // Mark when a light section is under the navbar (between the hero and the footer),
+  // so the navbar flips to dark there only (HomeSections.css)
+  const rootRef = useRef(null);
+  useEffect(() => {
+    const root = rootRef.current;
+    const sections = root.querySelector('.hs');
+    const footer = sections.querySelector('.snellenberg-footer');
+    const NAV_MIDDLE = 45;
+    const update = () => {
+      const light = sections.getBoundingClientRect().top <= NAV_MIDDLE && footer.getBoundingClientRect().top > NAV_MIDDLE;
+      root.classList.toggle('is-over-light', light);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
+
   return (
-    <div className="home-trail">
+    <div ref={rootRef} className="home-trail">
       {!introGone && (
         <IntroSequence ready={photosReady} onReveal={() => setRevealed(true)} onDone={() => setIntroGone(true)} />
       )}

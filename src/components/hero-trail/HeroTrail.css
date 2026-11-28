@@ -12,6 +12,18 @@
   color: var(--cream);
 }
 
+/* The classic hero's blue fluid: over the dark ground, under the name and the
+   trail cards, so the type stays crisp */
+.ht-fluid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Liquid listens on window; never block the page */
+}
+
 .ht-center {
   position: relative;
   z-index: 1;
