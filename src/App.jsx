@@ -1,11 +1,16 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import ScrollyCanvas from './components/ScrollyCanvas';
+import HomeTrail from './components/hero-trail/HomeTrail';
 import AboutPage from './components/pages/AboutPage';
 import WorkPage from './components/pages/WorkPage';
 import ContactPage from './components/pages/ContactPage';
 import PageTransition from './components/PageTransition';
 import './index.css';
+
+// Home hero: 'trail' = new cursor image-trail hero (experiment),
+// 'classic' = original scroll-sequence hero with all its content.
+const HERO = 'trail';
 
 // Dynamic Document Title & Scroll restoration component
 const PageSetup = () => {
@@ -46,7 +51,7 @@ function App() {
       <PageTransition />
       <main className="app-main">
         <Routes>
-          <Route path="/" element={<ScrollyCanvas />} />
+          <Route path="/" element={HERO === 'trail' ? <HomeTrail /> : <ScrollyCanvas />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/work" element={<WorkPage />} />
           <Route path="/contact" element={<ContactPage />} />

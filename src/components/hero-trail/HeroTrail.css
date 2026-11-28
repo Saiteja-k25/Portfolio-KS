@@ -1,0 +1,137 @@
+/* Sticky: the hero stays pinned while the sections below (HomeSections,
+   solid background) scroll up over it like a card. */
+.ht-hero {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--black);
+  color: var(--cream);
+}
+
+.ht-center {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-inline: 1.5rem;
+  pointer-events: none;
+}
+
+/* --ht-cap: the capital height. KURAPATI (the wider word, --ht-widest units at
+   100 units a capital) spans about half the screen, the size the name had
+   before it used the wordmark (most of a phone's width), and the pair never
+   outgrows a short screen. */
+.ht-center {
+  --ht-cap: min(min(56vw, 820px) * 100 / var(--ht-widest), 18vh);
+}
+
+@media (max-width: 767px) {
+  .ht-center {
+    --ht-cap: min(86vw * 100 / var(--ht-widest), 18vh);
+  }
+}
+
+.ht-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--ht-cap) * 0.45);
+}
+
+.ht-word {
+  display: block;
+  height: var(--ht-cap);
+  width: auto;
+  overflow: visible; /* K's slash and J's tail reach past the capitals, as in the logo */
+  fill: var(--cream);
+}
+
+.ht-tagline {
+  margin-top: calc(var(--ht-cap) * 0.5);
+  font-family: var(--font-body);
+  font-size: clamp(1.05rem, 1.6vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--cream);
+}
+
+/* Cards sit above the headline, like a collage dealt over it */
+.ht-trail {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ht-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 180px;
+  height: 200px;
+  border-radius: 4px;
+  overflow: hidden;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.ht-card > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+/* Letter cards: one letter of KURAPATI SAITEJA, drawn like the navbar wordmark */
+.ht-card--letter > span {
+  display: grid;
+  place-items: center;
+  background: var(--cream);
+}
+
+.ht-card--letter svg {
+  height: 110px; /* capital height; K's slash and J's tail reach past it */
+  width: auto;
+  overflow: visible;
+  fill: var(--black);
+}
+
+.ht-bottom {
+  position: absolute;
+  left: 2rem;
+  right: 2rem;
+  bottom: 1.5rem;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cream);
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .ht-card {
+    width: 110px;
+    height: 125px;
+  }
+  .ht-card--letter svg {
+    height: 68px;
+  }
+  .ht-bottom {
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    font-size: 0.65rem;
+  }
+}

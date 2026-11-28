@@ -1,20 +1,28 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { portfolioContent } from '../data/content';
+import { GithubIcon, LinkedinIcon, InstagramIcon, LinktreeIcon } from './Footer';
 import './Navbar.css';
 
 export const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Toggle full screen body scroll lock when menu opens
+  // Lock the page behind the open menu. Lenis scrolls the page itself, so overflow
+  // alone is not enough: data-lenis-prevent on <body> makes every Lenis instance
+  // ignore the wheel, and overflow on <html> stops native, touch and key scrolling.
   useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    if (!menuOpen) return;
+    const html = document.documentElement;
+    const { body } = document;
+    html.style.overflow = 'hidden';
+    html.style.scrollbarGutter = 'stable'; // no sideways jump when the scrollbar goes
+    body.style.overflow = 'hidden';
+    body.setAttribute('data-lenis-prevent', '');
     return () => {
-      document.body.style.overflow = '';
+      html.style.overflow = '';
+      html.style.scrollbarGutter = '';
+      body.style.overflow = '';
+      body.removeAttribute('data-lenis-prevent');
     };
   }, [menuOpen]);
 
@@ -114,17 +122,22 @@ export const Navbar = () => {
           {/* Social Links Footer inside Nav */}
           <div className="fullscreen-nav-footer">
             <div className="social-links label">
-              <a href={portfolioContent.links.github} target="_blank" rel="noopener noreferrer">
-                GitHub
+              {/* Text on desktop; on phones the icon alone (the name stays for screen readers) */}
+              <a href={portfolioContent.links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <GithubIcon size={20} />
+                <span className="social-text">GitHub</span>
               </a>
-              <a href={portfolioContent.links.linkedin} target="_blank" rel="noopener noreferrer">
-                LinkedIn
+              <a href={portfolioContent.links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <LinkedinIcon size={20} />
+                <span className="social-text">LinkedIn</span>
               </a>
-              <a href={portfolioContent.links.instagram} target="_blank" rel="noopener noreferrer">
-                Instagram
+              <a href={portfolioContent.links.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <InstagramIcon size={20} />
+                <span className="social-text">Instagram</span>
               </a>
-              <a href={portfolioContent.links.linktree} target="_blank" rel="noopener noreferrer">
-                Linktree
+              <a href={portfolioContent.links.linktree} target="_blank" rel="noopener noreferrer" aria-label="Linktree">
+                <LinktreeIcon size={20} />
+                <span className="social-text">Linktree</span>
               </a>
             </div>
             <div className="location-info label">

@@ -1,0 +1,40 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.intro-shutter,
+.intro-stage {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+/* Shutters sit on top and leave first: blue, then red, then green */
+.intro-blue { z-index: 4; background: #1b4ef5; }
+.intro-red { z-index: 3; background: #ff0000; }
+.intro-green { z-index: 2; background: #49ff00; }
+
+.intro-stage {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  background: #060606;
+  perspective: 1000px;
+}
+
+.intro-s {
+  width: clamp(260px, 34vw, 460px);
+  height: auto;
+  fill: var(--cream);
+  overflow: visible;
+  will-change: transform, opacity;
+}
+
+/* Lenis adds this class while the intro holds the page still */
+html.lenis-stopped {
+  overflow: clip;
+}

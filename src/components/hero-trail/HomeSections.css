@@ -1,0 +1,306 @@
+/* Light sections (his flat light grey ground, near-black ink), rising over the dark
+   pinned hero. Accent: the loader's blue. */
+.hs {
+  --hs-bg: #e4e4e4;
+  --hs-ink: #111111;
+  --hs-muted: #5c5c5c;
+  --hs-line: rgba(17, 17, 17, 0.14);
+  --hs-accent: #1b4ef5;
+  position: relative;
+  z-index: 10;
+  background: var(--hs-bg);
+  color: var(--hs-ink);
+  box-shadow: 0 -30px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* The navbar's logo and menu button are white; over light grounds they flip to dark.
+   Scoped to this home page, so the classic site is unchanged. */
+.home-trail .navbar-header {
+  mix-blend-mode: difference;
+}
+
+/* On this page the navbar shows the S mark at rest (elsewhere it is the full wordmark,
+   with the S on hover) */
+.home-trail .navbar-logo .logo-default,
+.home-trail .navbar-logo:hover .logo-default {
+  opacity: 0;
+  transform: scale(0.85);
+}
+
+.home-trail .navbar-logo .logo-hover {
+  opacity: 1;
+  transform: translateY(-50%) scale(1.65);
+}
+
+.home-trail .navbar-logo:hover .logo-hover {
+  transform: translateY(-50%) scale(1.8);
+}
+
+/* Each section is one screen that sticks while the next slides up over it */
+.hs-about,
+.hs-numbers,
+.hs-cta {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--hs-bg);
+}
+
+.hs-numbers,
+.hs-cta {
+  border-top: 1px solid var(--hs-line);
+  box-shadow: 0 -24px 48px rgba(17, 17, 17, 0.1);
+}
+
+.hs-wrap {
+  width: min(100% - 8rem, var(--max-width));
+  margin: 0 auto;
+}
+
+.hs-label,
+.hs-stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hs-muted);
+}
+
+/* ---------- What I do ---------- */
+.hs-about {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  padding: 8rem 2rem;
+  text-align: center;
+}
+
+.hs-para {
+  max-width: 30ch;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.6vw, 3.6rem);
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  color: var(--hs-ink);
+}
+
+/* Highlighted words: italic, underlined; on hover the underline redraws in the accent */
+.hs-word {
+  font-family: var(--font-serif);
+  font-style: italic;
+  letter-spacing: -0.01em;
+  cursor: default;
+  background: linear-gradient(currentColor, currentColor) 0 92% / 100% 2px no-repeat;
+  transition: background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hs-word:hover {
+    color: var(--hs-accent);
+    background-size: 0% 2px;
+    background-position: 100% 92%;
+  }
+  .hs-word:hover .hs-w {
+    color: var(--hs-accent) !important; /* beats the scroll fill's inline colour */
+  }
+}
+
+/* Cards spilled from a hovered word ride above the page, below the navbar */
+.hs-spill {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hs-spill-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 120px;
+  height: 140px;
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  will-change: transform;
+}
+
+.hs-spill-card svg {
+  height: 70px;
+  width: auto;
+  overflow: visible;
+  fill: #f4f3ef;
+}
+
+/* ---------- Numbers: heading top, figures at the foot ---------- */
+.hs-numbers {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4rem;
+  padding: 8rem 0 6rem;
+}
+
+.hs-numbers-top,
+.hs-cta-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.75rem;
+}
+
+.hs-tagline {
+  max-width: 14ch;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 6vw, 6rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+/* The figures sit on tiles in the loader's shutter colours, in the order the
+   shutters leave: blue, red, green. Text colour per tile for contrast. */
+.hs-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.hs-stat {
+  display: flex;
+  flex-direction: column-reverse; /* label at the top of the tile, figure at the foot */
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: clamp(13rem, 30vh, 19rem);
+  padding: 1.5rem 1.75rem 1.75rem;
+  border-radius: 4px;
+}
+
+.hs-stat:nth-child(1) {
+  background: #1b4ef5;
+  color: #f4f3ef;
+}
+
+.hs-stat:nth-child(2) {
+  background: #ff0000;
+  color: var(--hs-ink);
+}
+
+.hs-stat:nth-child(3) {
+  background: #49ff00;
+  color: var(--hs-ink);
+}
+
+.hs-stat .hs-stat-label {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.hs-stat-value {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: clamp(4rem, 10vw, 10rem);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+
+/* ---------- Got a project in mind?: the ask itself is the big type, at the foot ---------- */
+.hs-cta {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4rem;
+  padding: 8rem 0 6rem;
+}
+
+.hs-cta-bottom {
+  gap: 2.5rem;
+}
+
+.hs-cta-title {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: clamp(3.2rem, 13vw, 15rem);
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+}
+
+.hs-cta-title em {
+  display: block; /* "in mind?" on its own line */
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* The footer joins the stack: it rises over the last light section */
+.hs > .snellenberg-footer {
+  box-shadow: 0 -24px 48px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 767px) {
+  .hs-wrap {
+    width: calc(100% - 2.5rem);
+  }
+  .hs-about {
+    padding: 6rem 1.25rem;
+    gap: 2rem;
+  }
+  .hs-para {
+    font-size: clamp(1.6rem, 7vw, 2.2rem);
+  }
+  .hs-numbers,
+  .hs-cta {
+    padding: min(6rem, 12vh) 0 min(4rem, 7vh);
+    gap: 3rem;
+  }
+  /* Phones: the tiles stack full width and share the screen under the heading,
+     like the shutters stacked in the intro */
+  .hs-numbers {
+    justify-content: flex-start;
+  }
+  .hs-stats {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .hs-stat {
+    flex: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 0;
+    padding: 0.75rem 1.25rem;
+  }
+  .hs-stat-value {
+    font-size: clamp(3.5rem, min(24vw, 12vh), 6rem); /* 12vh: a short phone still fits all three tiles */
+  }
+  .hs-stat-label {
+    max-width: 14ch; /* two short lines; wide enough for INTERNSHIPS with its letter-spacing */
+    font-size: 0.7rem;
+    text-align: right;
+  }
+
+  /* Phones: the ask set across three lines as large as the width allows, with its
+     label, centred like What I do */
+  .hs-cta {
+    justify-content: center;
+    gap: 1.75rem;
+  }
+  .hs-cta-title {
+    font-size: clamp(3.5rem, 24vw, 6.5rem);
+    line-height: 0.9;
+  }
+  .hs-spill-card {
+    width: 84px;
+    height: 98px;
+  }
+  .hs-spill-card svg {
+    height: 48px;
+  }
+}
