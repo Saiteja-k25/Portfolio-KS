@@ -12,6 +12,10 @@ import './index.css';
 // 'classic' = original scroll-sequence hero with all its content.
 const HERO = 'trail';
 
+// The live address (also in index.html, public/robots.txt and public/sitemap.xml).
+// Change all four together if the site moves to its own domain.
+const SITE_URL = 'https://portfolio-ks-beta.vercel.app';
+
 // Dynamic Document Title & Scroll restoration component
 const PageSetup = () => {
   const { pathname } = useLocation();
@@ -36,9 +40,19 @@ const PageSetup = () => {
         break;
       case '/':
       default:
-        document.title = 'Kurapati Saiteja - Freelance Creative Design & Developer';
+        document.title = 'Kurapati Saiteja (KST) - Creative Developer & Designer';
         break;
     }
+
+    // Canonical address per page. One fixed tag in index.html would tell Google that
+    // every page is a copy of the home page, since this app serves one HTML file for all.
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = `${SITE_URL}${pathname === '/' ? '/' : pathname}`;
   }, [pathname]);
 
   return null;
